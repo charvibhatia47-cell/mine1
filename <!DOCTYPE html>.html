@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: black;
+  color: #ff1a1a;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Blood drip */
+.blood {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(#8b0000, transparent);
+  z-index: 2;
+}
+
+/* Background slideshow */
+.bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px) brightness(0.45);
+  z-index: 1;
+  transition: background-image 1s ease-in-out;
+}
+
+/* Floating characters */
+.character {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.25;
+  animation: drift 12s linear infinite;
+  z-index: 0;
+}
+
+@keyframes drift {
+  0% { transform: translateY(110vh) rotate(0deg); }
+  100% { transform: translateY(-10vh) rotate(360deg); }
+}
+
+/* Container */
+.container {
+  z-index: 3;
+  width: 90%;
+  max-width: 420px;
+  background: rgba(0,0,0,0.75);
+  padding: 25px;
+  border-radius: 18px;
+  border: 2px solid #ff1a1a;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.04); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+h2 { font-size: 20px; }
+
+/* Buttons */
+button {
+  width: 80%;
+  max-width: 240px;
+  background: #ff1a1a;
+  color: black;
+  border: none;
+  padding: 14px;
+  margin: 8px 0;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
+/* Cute figure */
+.cute-figure {
+  font-size: 48px;
+  margin-bottom: 10px;
+  animation: bounce 1.4s infinite;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* Letter */
+.letter {
+  font-size: 60px;
+  cursor: pointer;
+  animation: bounce 1.2s infinite;
+}
+
+/* Letter screen */
+.letter-screen {
+  position: fixed;
+  inset: 0;
+  background: #0b0000;
+  color: #ffcccc;
+  padding: 25px;
+  overflow-y: auto;
+  z-index: 10;
+  text-align: left;
+}
+
+.letter-screen h2 {
+  text-align: center;
+  color: #ff1a1a;
+}
+
+.letter-screen p {
+  line-height: 1.6;
+  font-size: 15px;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg" id="bg"></div>
+<div class="blood"></div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/28/audio_8e3a2f4d3c.mp3">
+</audio>
+
+<div class="container" onclick="startMusic()">
+
+  <div class="cute-figure">ʕ❤️ᴥ❤️ʔ</div>
+
+  <div id="q1">
+    <h2>Do you love me?</h2>
+    <button onclick="nextQuestion('q1','q2')">Yes</button>
+    <button class="runaway">No</button>
+  </div>
+
+  <div id="q2" class="hidden">
+    <h2>Can I ask you something?</h2>
+    <button onclick="nextQuestion('q2','q3')">Yes</button>
+    <button class="runaway">No</button>
+  </div>
+
+  <div id="q3" class="hidden">
+    <h2>Will you be my Valentine?</h2>
+    <button onclick="showLetter()">Yes</button>
+    <button class="runaway">No</button>
+  </div>
+
+  <div id="letterPop" class="hidden">
+    <h2>You have mail 💌</h2>
+    <div class="letter" onclick="openLetter()">💌</div>
+  </div>
+
+</div>
+
+<div id="letterScreen" class="letter-screen hidden">
+  <h2>For You ❤️</h2>
+  <p>
+I love you my baby so much that I can’t even explain it. Today is propose day and I can’t do any grand gestures but this is me asking you to be my valentine not just today but for every year that is left in my life.
+
+I love you Dev Chawla. I love every part of you — your hairline, your intolerable sense of humour, your smile, your eyes, and above all your heart, which is so beautiful and kind that it attracts everyone who gets a peek to it.
+
+Dev, I know we fight and sometimes we fight unnecessarily, but I believe that is what makes us the perfect couple — one with flaws and the will to accept those flaws.
+
+This is me, real and unfiltered, in front of you, and that is how I want to be forever and ever.
+
+So as it is propose day, I would like to ask you:
+
+<strong>
+Dev Chawla<br>
+WILL YOU BE MY VALENTINE?
+</strong>
+  </p>
+</div>
+
+<script>
+/* Background images (replace these) */
+const images = [
+  "https://drive.google.com/file/d/1DOXxbxTqz17i-zZWzmoB3cYiiKTrbqxq/view?usp=share_link",
+  "https://drive.google.com/file/d/1heVW5vHOt87fU7hKHAo4dw1vhl81Zh4B/view?usp=share_link",
+  "https://drive.google.com/file/d/1zsUUZMYAdiieOkgcZvalK_n35u97htov/view?usp=share_link"
+];
+
+let bgIndex = 0;
+const bg = document.getElementById("bg");
+bg.style.backgroundImage = `url(${images[0]})`;
+
+setInterval(() => {
+  bgIndex = (bgIndex + 1) % images.length;
+  bg.style.backgroundImage = `url(${images[bgIndex]})`;
+}, 4000);
+
+/* Music */
+let musicStarted = false;
+function startMusic() {
+  if (!musicStarted) {
+    document.getElementById("music").play();
+    musicStarted = true;
+  }
+}
+
+/* Navigation */
+function nextQuestion(c, n) {
+  document.getElementById(c).classList.add("hidden");
+  document.getElementById(n).classList.remove("hidden");
+}
+
+function showLetter() {
+  document.getElementById("q3").classList.add("hidden");
+  document.getElementById("letterPop").classList.remove("hidden");
+}
+
+function openLetter() {
+  document.getElementById("letterScreen").classList.remove("hidden");
+}
+
+/* Runaway buttons */
+document.querySelectorAll(".runaway").forEach(btn => {
+  btn.addEventListener("mouseover", () => {
+    btn.style.position = "fixed";
+    btn.style.left = Math.random() * (window.innerWidth - btn.offsetWidth) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - btn.offsetHeight) + "px";
+  });
+});
+
+/* Floating characters */
+const chars = ["❤️","💀","🧸","👻","💌"];
+for (let i = 0; i < 18; i++) {
+  const c = document.createElement("div");
+  c.className = "character";
+  c.innerText = chars[Math.floor(Math.random() * chars.length)];
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.animationDuration = (8 + Math.random() * 8) + "s";
+  c.style.fontSize = (24 + Math.random() * 30) + "px";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
